@@ -1,6 +1,6 @@
 module github.com/appleboy/drone-telegram
 
-go 1.26.10
+go 1.26.12
 
 require (
 	github.com/OvyFlash/telegram-bot-api v0.0.0-20260826195316-83c4eada97a1
