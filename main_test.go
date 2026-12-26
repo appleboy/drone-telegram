@@ -18,7 +18,14 @@ func TestWidgetWithEmptyActionInputs(t *testing.T) {
 	}
 	for _, format := range []string{"", "HTML"} {
 		cmd := exec.Command(os.Args[0], "-test.run=^TestWidgetWithEmptyActionInputs$")
-		cmd.Env = []string{"WIDGET_CLI_HELPER=1", "GITHUB=true", "INPUT_TOKEN=fake", "INPUT_TO=42", "INPUT_WIDGET_FILE=/nonexistent/widget.json", "INPUT_FORMAT=" + format}
+		cmd.Env = []string{
+			"WIDGET_CLI_HELPER=1",
+			"GITHUB=true",
+			"INPUT_TOKEN=fake",
+			"INPUT_TO=42",
+			"INPUT_WIDGET_FILE=/nonexistent/widget.json",
+			"INPUT_FORMAT=" + format,
+		}
 		for _, key := range []string{"MESSAGE", "MESSAGE_FILE", "RICH_MESSAGE_FILE", "PHOTO", "DOCUMENT", "STICKER", "AUDIO", "VOICE", "VIDEO", "LOCATION", "VENUE", "DEBUG", "DISABLE_WEB_PAGE_PREVIEW", "DISABLE_NOTIFICATION", "MESSAGE_THREAD_ID", "SOCKS5"} {
 			cmd.Env = append(cmd.Env, "INPUT_"+key+"=")
 		}
