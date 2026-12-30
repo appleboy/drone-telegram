@@ -32,6 +32,9 @@ jobs:
           dockerfile: docker/Dockerfile
 
   test:
+    permissions:
+      contents: read
+      id-token: write  # Codecov OIDC upload
     strategy:
       matrix:
         os: [ubuntu-latest]
@@ -70,4 +73,5 @@ jobs:
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
+          use_oidc: true
           flags: ${{ matrix.os }},go-${{ matrix.go }}
